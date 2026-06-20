@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@pom/*": [
+        "tests/pom/*"
+      ],
+      "@com/*": [
+        "tests/com/*"
+      ],
+      "@fixtures/*": [
+        "tests/fixtures/*"
+      ],
+      "@flows/*": [
+        "tests/data/flows/*"
+      ],
+      "@api-client/*": [
+        "tests/api-client/*"
+      ],
+      "@support/*": [
+        "tests/support/*"
+      ],
+      "@factories/*": [
+        "tests/factories/*"
+      ]
+    },
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0"
+  }
+}

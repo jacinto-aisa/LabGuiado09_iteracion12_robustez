@@ -1,0 +1,81 @@
+.lab-header {
+  align-items: center;
+  background: #101624;
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+}
+
+.lab-header a {
+  color: #f7f7fb;
+  margin-inline-start: 1rem;
+  text-decoration: none;
+}
+
+.lab-header .brand {
+  font-weight: 700;
+  margin-inline-start: 0;
+}
+
+.robustez-page {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 2rem;
+}
+
+.hero,
+.lab-panel {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 1rem;
+  margin-block-end: 1.25rem;
+  padding: 1.25rem;
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-panel button {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.8rem 1.1rem;
+}
+
+.lab-panel button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#listaCursos {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  padding-inline-start: 1.2rem;
+}
+
+.overlay-demo {
+  align-items: center;
+  background: rgb(0 0 0 / 68%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 10;
+}
+
+.overlay-demo[hidden] {
+  display: none;
+}
+
+.overlay-card {
+  background: #f7f7fb;
+  border-radius: 1rem;
+  color: #111827;
+  max-width: 32rem;
+  padding: 1.5rem;
+}

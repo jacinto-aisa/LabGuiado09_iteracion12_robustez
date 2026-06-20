@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio de robustez Playwright</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/robustez_lab.css">
+</head>
+<body>
+  <header class="lab-header">
+    <a href="index.html" class="brand">Desaprendiendo</a>
+    <nav aria-label="Navegación del laboratorio">
+      <a href="cursos.html">Cursos</a>
+      <a href="cursos_graph.html">Cursos graph</a>
+    </nav>
+  </header>
+
+  <main class="robustez-page">
+    <section class="hero" aria-labelledby="titulo-robustez">
+      <p class="eyebrow">Playwright · robustez</p>
+      <h1 id="titulo-robustez">Laboratorio de robustez y sincronización</h1>
+      <p>
+        Esta página fuerza estados intermedios controlados para practicar
+        auto-waiting, actionability, assertions web-first y waitForResponse.
+      </p>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="titulo-estado">
+      <h2 id="titulo-estado">1. Elemento visible, pero todavía no accionable</h2>
+      <p>
+        El botón se ve desde el principio, pero se habilita después de una
+        inicialización asíncrona. La prueba estable debe esperar toBeEnabled().
+      </p>
+      <button id="btnInicializar" type="button" disabled>Procesar estado</button>
+      <p id="estadoInicializacion" role="status">Inicializando interfaz...</p>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="titulo-api">
+      <h2 id="titulo-api">2. Acción UI que depende de una API</h2>
+      <p>
+        Al buscar cursos se lanza una llamada a la API local. La prueba puede
+        esperar la respuesta y después validar el resultado visible.
+      </p>
+      <button id="btnBuscarCursos" type="button">Buscar cursos Azure</button>
+      <p id="estadoBusqueda" role="status" hidden>Cargando cursos...</p>
+      <h3 id="titulo-resultados-cursos">Resultados de cursos</h3>
+      <ul id="listaCursos"></ul>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="titulo-overlay">
+      <h2 id="titulo-overlay">3. Overlay que bloquea interacción</h2>
+      <p>
+        El overlay simula un banner o capa modal. En vez de usar force: true,
+        la prueba debe resolver la capa que bloquea el click.
+      </p>
+      <button id="btnAccionProtegida" type="button">Acción protegida</button>
+      <p id="estadoAccionProtegida" role="status">Pendiente de acción.</p>
+    </section>
+  </main>
+
+  <aside id="overlayDemo" class="overlay-demo" role="dialog" aria-modal="true" aria-label="Aviso de laboratorio">
+    <div class="overlay-card">
+      <p>Este overlay tapa parte de la página y debe resolverse antes de continuar.</p>
+      <button id="btnCerrarOverlay" type="button">Aceptar y continuar</button>
+    </div>
+  </aside>
+
+  <script src="assets/js/robustez_lab.js" defer></script>
+</body>
+</html>
